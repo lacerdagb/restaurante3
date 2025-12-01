@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo Premium - Restaurante & Grill</title>
+    <meta name="description" content="O melhor da gastronomia na sua cidade. Carnes nobres, hambúrgueres artesanais e pratos executivos. Venha jantar conosco ou peça delivery!">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            /* PALETA DARK FOOD (Apetito e Sofisticação) */
+            --primary-color: #FF9F1C;   /* Laranja Vibrante (Ação) */
+            --secondary-color: #E71D36; /* Vermelho (Fome/Destaque) */
+            --background-color: #121212; /* Preto Quase Total */
+            --surface-color: #1E1E1E;    /* Cinza Escuro para Cards */
+            --text-color: #e0e0e0;       /* Texto Claro */
+            --heading-color: #ffffff;    /* Títulos em Branco */
+            --gold-color: #FFC107;       /* Dourado para Estrelas/Detalhes */
+            
+            --heading-font: 'Oswald', sans-serif;
+            --body-font: 'Roboto', sans-serif;
+        }
+
+        /* --- Reset e Globais --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: var(--body-font); 
+            line-height: 1.6; 
+            color: var(--text-color); 
+            background-color: var(--background-color); 
+        }
+        .container { max-width: 1100px; margin: auto; overflow: hidden; padding: 0 20px; }
+        section { padding: 80px 0; border-bottom: 1px solid #2a2a2a; }
+
+        h1, h2, h3 { font-family: var(--heading-font); color: var(--heading-color); text-transform: uppercase; letter-spacing: 1px; }
+        h2 { font-size: 3rem; text-align: center; margin-bottom: 15px; }
+        h2 span { color: var(--primary-color); }
+        .section-subtitle { text-align: center; font-size: 1.1rem; color: #aaa; max-width: 600px; margin: 0 auto 50px auto; font-weight: 300; }
+        
+        /* --- Header / Navegação --- */
+        .header { 
+            background: rgba(18, 18, 18, 0.95); 
+            backdrop-filter: blur(10px); 
+            padding: 15px 0; 
+            position: fixed; 
+            width: 100%; 
+            top: 0; 
+            z-index: 1000; 
+            border-bottom: 1px solid #333; 
+        }
+        .navbar { display: flex; justify-content: space-between; align-items: center; }
+        
+        /* Logo Texto Estilizada */
+        .logo-text {
+            font-family: var(--heading-font);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--heading-color);
+            text-decoration: none;
+            border: 2px solid var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 5px;
+        }
+        .logo-text span { color: var(--primary-color); }
+
+        .nav-list { list-style: none; display: flex; }
+        .nav-list li { margin-left: 30px; }
+        .nav-list a { color: var(--heading-color); text-decoration: none; font-weight: 500; transition: color 0.3s ease; font-size: 1.1rem; text-transform: uppercase;}
+        .nav-list a:hover { color: var(--primary-color); }
+
+        /* --- Hero Section --- */
+        .hero { 
+            /* Imagem de Fundo Escura com Comida */
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1469&auto=format&fit=crop') no-repeat center center/cover; 
+            min-height: 100vh; display: flex; align-items: center; text-align: center; 
+        }
+        .hero-content { max-width: 900px; margin: 0 auto; }
+        .hero h1 { 
+            font-size: 4rem; 
+            line-height: 1.1; 
+            margin-bottom: 20px; 
+            color: var(--heading-color); 
+            text-shadow: 0px 4px 10px rgba(0,0,0,0.8);
+        }
+        .hero p { 
+            font-size: 1.4rem; 
+            margin-bottom: 40px; 
+            color: #ddd; 
+            font-weight: 300;
+        }
+        
+        /* --- Botões CTA --- */
+        .hero-buttons { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        
+        .cta-button { 
+            display: inline-block; 
+            background-color: var(--secondary-color); 
+            color: #fff; 
+            padding: 18px 40px; 
+            text-decoration: none; 
+            font-weight: 700; 
+            font-size: 1.2rem; 
+            font-family: var(--heading-font);
+            border-radius: 5px; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease; 
+            border: 2px solid var(--secondary-color);
+        }
+        .cta-button:hover { background-color: transparent; color: var(--secondary-color); transform: translateY(-3px); }
+        
+        .cta-button.outline { 
+            background-color: transparent; 
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color); 
+        }
+        .cta-button.outline:hover { background-color: var(--primary-color); color: #000; }
+        
+        /* --- Seção Diferenciais --- */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .feature-card { 
+            background: var(--surface-color); 
+            padding: 35px 20px; 
+            border-radius: 10px; 
+            text-align: center; 
+            transition: transform 0.3s ease;
+            border: 1px solid #333;
+        }
+        .feature-card:hover { transform: translateY(-10px); border-color: var(--primary-color); }
+        .feature-card .icon { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 20px; }
+        .feature-card h3 { font-size: 1.4rem; margin-bottom: 10px; }
+        
+        /* --- Seção Cardápio/Destaques --- */
+        #menu { background-color: #1a1a1a; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .menu-card { 
+            background: var(--surface-color); 
+            border-radius: 15px; 
+            overflow: hidden; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+            transition: all 0.3s ease;
+        }
+        .menu-card:hover { transform: scale(1.02); }
+        .menu-card img { width: 100%; height: 250px; object-fit: cover; }
+        .menu-card-content { padding: 25px; position: relative; }
+        .menu-card-content h3 { font-size: 1.6rem; margin-bottom: 10px; }
+        .price-tag {
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: #000;
+            padding: 10px 15px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-family: var(--heading-font);
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        /* --- Seção Ambiente --- */
+        .ambiente-content { display: flex; align-items: center; gap: 50px; }
+        .ambiente-text { flex: 1; }
+        .ambiente-image { flex: 1; position: relative; }
+        .ambiente-image img { width: 100%; border-radius: 10px; border: 2px solid var(--primary-color); }
+        .ambiente-text ul { list-style: none; margin-top: 30px; }
+        .ambiente-text li { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; font-size: 1.2rem; }
+        .ambiente-text li i { color: var(--secondary-color); font-size: 1.4rem; }
+
+        /* --- Seção Depoimentos --- */
+        #testimonials { background-color: #121212; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .testimonial-card { 
+            background: var(--surface-color); 
+            padding: 30px; 
+            border-radius: 10px; 
+            border-left: 4px solid var(--primary-color); 
+        }
+        .testimonial-card .stars { color: var(--gold-color); margin-bottom: 15px; }
+        .testimonial-card p { font-style: italic; color: #ccc; }
+        .testimonial-card .author { margin-top: 20px; font-weight: 700; color: var(--heading-color); font-family: var(--heading-font); text-transform: uppercase; }
+
+        /* --- Seção Localização e CTA --- */
+        #contact { background-color: #1E1E1E; }
+        .contact-container { display: flex; flex-wrap: wrap; gap: 40px; }
+        .contact-info { flex: 1; min-width: 300px; }
+        .contact-item { display: flex; align-items: center; gap: 20px; margin-bottom: 30px; }
+        .contact-item i { 
+            width: 50px; height: 50px; 
+            background: #333; 
+            color: var(--primary-color); 
+            display: flex; align-items: center; justify-content: center; 
+            border-radius: 50%; font-size: 1.5rem; 
+        }
+        .contact-map { flex: 1; min-width: 300px; height: 400px; }
+        .contact-map iframe { width: 100%; height: 100%; border: 0; border-radius: 10px;  }
+
+        /* --- Footer --- */
+        footer { 
+            text-align: center; 
+            padding: 40px 0; 
+            background-color: #000; 
+            color: #666; 
+            border-top: 1px solid #222;
+        }
+        .footerp { color: var(--primary-color); text-decoration: none; font-weight: bold; }
+
+        /* --- Responsividade --- */
+        @media (max-width: 768px) {
+            .nav-list { display: none; }
+            .navbar { justify-content: center; }
+            .hero h1 { font-size: 2.8rem; }
+            .ambiente-content { flex-direction: column; }
+            h2 { font-size: 2.5rem; }
+            .contact-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="container navbar">
+            <a href="#hero" class="logo-text">
+                RESTAURANTE <span>MODELO</span>
+            </a>
+            <ul class="nav-list">
+                <li><a href="#menu">Cardápio</a></li>
+                <li><a href="#ambiente">Sobre</a></li>
+                <li><a href="#testimonials">Depoimentos</a></li>
+                <li><a href="#contact">Reservas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <h1>Sabor Inigualável,<br>Momentos <span>Inesquecíveis</span></h1>
+                <p>O melhor da gastronomia na sua cidade. Cortes nobres, hambúrgueres artesanais e um ambiente feito para você e sua família.</p>
+                <div class="hero-buttons">
+                    <a href="https://wa.me/5521974477338" target="_blank" class="cta-button">
+                        <i class="fa-brands fa-whatsapp"></i> Fazer Pedido
+                    </a>
+                    <a href="#menu" class="cta-button outline">Ver Cardápio</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="features">
+            <div class="container">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="icon"><i class="fa-solid fa-fire-burner"></i></div>
+                        <h3>Cozinha Premium</h3>
+                        <p>Pratos preparados na hora por chefs experientes, com ingredientes frescos e selecionados.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon"><i class="fa-solid fa-beer-mug-empty"></i></div>
+                        <h3>Happy Hour</h3>
+                        <p>O melhor chopp gelado da região e petiscos incríveis para curtir com os amigos.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon"><i class="fa-solid fa-child-reaching"></i></div>
+                        <h3>Espaço Kids</h3>
+                        <p>Diversão garantida e segura para as crianças enquanto você aproveita seu jantar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu">
+            <div class="container">
+                <h2>Nossos <span>Campeões</span></h2>
+                <p class="section-subtitle">Conheça os pratos que fazem a fama da nossa casa. Cuidado: imagens altamente apetitosas.</p>
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <img src="img/burger.jpg">
+                        <div class="menu-card-content">
+                            <span class="price-tag">R$ 39,90</span>
+                            <h3>Burger Monster</h3>
+                            <p>Blend de 180g, queijo cheddar derretido, bacon crocante e maionese da casa no pão brioche.</p>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=1470&auto=format&fit=crop" alt="Steak de Carne">
+                        <div class="menu-card-content">
+                            <span class="price-tag">R$ 64,90</span>
+                            <h3>Ancho Premium</h3>
+                            <p>Corte nobre grelhado na parilla, acompanhado de batatas rústicas e molho chimichurri.</p>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?q=80&w=1470&auto=format&fit=crop" alt="Prato de Massa">
+                        <div class="menu-card-content">
+                            <span class="price-tag">R$ 49,90</span>
+                            <h3>Fettuccine Alfredo</h3>
+                            <p>Massa fresca artesanal com molho cremoso de queijo parmesão e tiras de filé mignon.</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 50px;">
+                    <a href="https://wa.me/5521974477338" target="_blank" class="cta-button">Ver Cardápio Completo no WhatsApp</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="ambiente">
+            <div class="container ambiente-content">
+                <div class="ambiente-text">
+                    <h2>Mais que Comida,<br>Uma <span>Experiência</span></h2>
+                    <p>Nosso restaurante foi projetado para acolher. Do almoço de negócios ao jantar romântico, oferecemos a atmosfera perfeita.</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Estacionamento gratuito e seguro</li>
+                        <li><i class="fa-solid fa-check"></i> Música ao vivo aos finais de semana</li>
+                        <li><i class="fa-solid fa-check"></i> Carta de vinhos e drinks variada</li>
+                    </ul>
+                </div>
+                <div class="ambiente-image">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1470&auto=format&fit=crop" alt="Ambiente do Restaurante">
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div class="container">
+                <h2>Quem Veio, <span>Amou!</span></h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p>"Simplesmente sensacional. O ponto da carne estava perfeito e o atendimento foi muito ágil. Com certeza voltarei mais vezes!"</p>
+                        <div class="author">ROBERTO M.</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p>"O hambúrguer é gigante e muito saboroso! O ambiente é super descolado, ótimo para ir com a galera no sábado à noite."</p>
+                        <div class="author">CAMILA S.</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p>"Fizemos nossa festa de aniversário da empresa aqui e foi incrível. O gerente foi muito atencioso na reserva."</p>
+                        <div class="author">PAULO R.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2>Faça sua <span>Reserva</span> ou Peça em Casa</h2>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <h3>Onde Estamos</h3>
+                                <p>Av. Gastronomia, 500 - Centro, Cidade Modelo - RJ</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <div>
+                                <h3>Delivery e Reservas</h3>
+                                <a href="https://wa.me/5521974477338" target="_blank" style="color:var(--primary-color); font-weight:bold; font-size:1.2rem; text-decoration:none;">(21)97447-7338</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-regular fa-clock"></i>
+                            <div>
+                                <h3>Horário de Funcionamento</h3>
+                                <p>Terça a Domingo: 18:00 às 23:30</p>
+                            </div>
+                        </div>
+                        <div style="margin-top: 30px;">
+                            <a href="https://wa.me/5521974477338" target="_blank" class="cta-button" style="width: 100%; display:block; text-align:center;">
+                                <i class="fa-brands fa-whatsapp"></i> CHAMAR NO WHATSAPP
+                            </a>
+                        </div>
+                    </div>
+                    <div class="contact-map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117622.7932644243!2d-43.28019688755601!3d-22.913885062534825!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x997f58a6a00a9d%3A0x3f251d85272f76f7!2sRio%20de%20Janeiro%2C%20RJ!5e0!3m2!1spt-BR!2sbr!4v1716300000000!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Restaurante Modelo - Todos os direitos reservados.</p>
+            <p style="margin-top:10px;">Desenvolvido por <a href="https://www.tracaoweb.com.br" class="footerp" target="_blank">Tração Web 💻🌐</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>
